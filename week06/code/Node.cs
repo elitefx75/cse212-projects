@@ -1,3 +1,4 @@
+
 public class Node
 {
     public int Data { get; set; }
@@ -9,9 +10,16 @@ public class Node
         this.Data = data;
     }
 
+    /// <summary>
+    /// Insert a unique value into the tree.
+    /// </summary>
     public void Insert(int value)
     {
-        // TODO Start Problem 1
+        // Problem 1: Do not allow duplicate values
+        if (value == Data)
+        {
+            return;
+        }
 
         if (value < Data)
         {
@@ -31,15 +39,36 @@ public class Node
         }
     }
 
+    /// <summary>
+    /// Check whether the tree contains a value.
+    /// </summary>
     public bool Contains(int value)
     {
-        // TODO Start Problem 2
-        return false;
+        // Problem 2: Check the current node
+        if (value == Data)
+        {
+            return true;
+        }
+
+        // Search the left subtree
+        if (value < Data)
+        {
+            return Left != null && Left.Contains(value);
+        }
+
+        // Search the right subtree
+        return Right != null && Right.Contains(value);
     }
 
+    /// <summary>
+    /// Get the height of the tree.
+    /// </summary>
     public int GetHeight()
     {
-        // TODO Start Problem 4
-        return 0; // Replace this line with the correct return statement(s)
+        // Problem 4: Calculate the height recursively
+        int leftHeight = Left?.GetHeight() ?? 0;
+        int rightHeight = Right?.GetHeight() ?? 0;
+
+        return 1 + Math.Max(leftHeight, rightHeight);
     }
 }
